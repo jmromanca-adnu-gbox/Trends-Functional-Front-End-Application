@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Groups - TaskTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .contribution-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .contribution-fill {
+            height: 100%;
+            background-color: #28a745;
+            transition: width 0.3s;
+            width: 0%;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-tasks"></i> TaskTrack
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="grouplist.html">
+                            <i class="fas fa-users"></i> Groups
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mytasks.html">
+                            <i class="fas fa-list-check"></i> My Tasks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activitylog.html">
+                            <i class="fas fa-history"></i> Activity Log
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> member0
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shared sidebar keeps navigation consistent across pages. -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar d-none d-md-block p-3">
+                <div class="text-center mb-4">
+                    <i class="fas fa-tasks fa-3x text-primary"></i>
+                    <h5 class="mt-2">TaskTrack</h5>
+                    <small class="text-muted">Project Management</small>
+                </div>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="groupform.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Create Group
+                    </a>
+                    <a href="joingroup.html" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-sign-in-alt"></i> Join Group
+                    </a>
+                </div>
+                <hr>
+                <div class="small text-muted mt-3">
+                    <i class="fas fa-info-circle"></i> Focus: Accountability & Transparency
+                </div>
+            </div>
+            
+            <!-- The groups overview keeps cards and entry points together. -->
+            <div class="col-md-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-users"></i> My Groups</h2>
+                    <div>
+                        <a href="groupform.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Group
+                        </a>
+                        <a href="joingroup.html" class="btn btn-outline-primary">
+                            <i class="fas fa-sign-in-alt"></i> Join Group
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cards present each group consistently for quick comparison. -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Team BRONP</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">Building the shared TaskTrack demo and documenting task workflows.</p>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-user-friends"></i> 5 members
+                                    </small>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-key"></i> Join code: <code>BRONP2026</code>
+                                    </small>
+                                </div>
+                                <div class="contribution-bar mb-2">
+                                    <div class="contribution-fill" style="width: 60%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <small>Tasks: 3/5</small>
+                                    <small>Progress: 60%</small>
+                                </div>
+                                <a href="groupdetail.html" class="btn btn-primary w-100">
+                                    <i class="fas fa-eye"></i> View Group
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Software Eng. Team</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">Coordinating backend work and feature planning for the Software Engineering course.</p>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-user-friends"></i> 4 members
+                                    </small>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-key"></i> Join code: <code>SOFTENG1</code>
+                                    </small>
+                                </div>
+                                <div class="contribution-bar mb-2">
+                                    <div class="contribution-fill" style="width: 40%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <small>Tasks: 2/5</small>
+                                    <small>Progress: 40%</small>
+                                </div>
+                                <a href="groupdetail.html" class="btn btn-primary w-100">
+                                    <i class="fas fa-eye"></i> View Group
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">HCI Project</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">Handling interface testing and prototype feedback for the HCI course.</p>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-user-friends"></i> 3 members
+                                    </small>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-key"></i> Join code: <code>HCI12345</code>
+                                    </small>
+                                </div>
+                                <div class="contribution-bar mb-2">
+                                    <div class="contribution-fill" style="width: 75%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <small>Tasks: 3/4</small>
+                                    <small>Progress: 75%</small>
+                                </div>
+                                <a href="groupdetail.html" class="btn btn-primary w-100">
+                                    <i class="fas fa-eye"></i> View Group
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>

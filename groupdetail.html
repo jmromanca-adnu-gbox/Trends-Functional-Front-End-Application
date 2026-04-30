@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Detail - TaskTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .bg-warning {
+            background-color: #ffc107;
+            color: #000;
+        }
+        .bg-info {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+        .bg-success {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .bg-danger {
+            background-color: #dc3545;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-tasks"></i> TaskTrack
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="grouplist.html">
+                            <i class="fas fa-users"></i> Groups
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mytasks.html">
+                            <i class="fas fa-list-check"></i> My Tasks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activitylog.html">
+                            <i class="fas fa-history"></i> Activity Log
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> member0
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shared sidebar keeps navigation consistent across pages. -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar d-none d-md-block p-3">
+                <div class="text-center mb-4">
+                    <i class="fas fa-tasks fa-3x text-primary"></i>
+                    <h5 class="mt-2">TaskTrack</h5>
+                    <small class="text-muted">Project Management</small>
+                </div>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="groupform.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Create Group
+                    </a>
+                    <a href="joingroup.html" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-sign-in-alt"></i> Join Group
+                    </a>
+                </div>
+                <hr>
+                <div class="small text-muted mt-3">
+                    <i class="fas fa-info-circle"></i> Focus: Accountability & Transparency
+                </div>
+            </div>
+            
+            <!-- Group details combine summary, members, and history in one place. -->
+            <div class="col-md-10 main-content">
+                <!-- Core group metadata is surfaced first for quick context. -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3>Team BRONP</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Group project for Trends in Application Development course - Building a task management system</p>
+                        <p><strong>Created by:</strong> member0</p>
+                        <p><strong>Join code:</strong> <code>BRONP2026</code></p>
+                        <p><strong>Members:</strong> 5</p>
+                        <p><strong>Created:</strong> April 01, 2026</p>
+                    </div>
+                </div>
+                
+                <!-- High-risk actions are grouped together so they are easy to review. -->
+                <div class="mb-3">
+                    <a href="taskform.html" class="btn btn-success">Add Task</a>
+                    <form method="post" action="#" class="d-inline" onsubmit="return confirm('Delete this group and all its tasks?')">
+                        <button type="submit" class="btn btn-danger">Delete Group</button>
+                    </form>
+                    <a href="grouplist.html" class="btn btn-secondary">Back to Groups</a>
+                </div>
+
+                <!-- Member cards show workload and role at a glance. -->
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h4 class="mb-0">Group Members</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <strong>member0</strong>
+                                        <span class="badge bg-primary">Leader</span>
+                                    </div>
+                                    <small class="text-muted d-block">Assigned: 5</small>
+                                    <small class="text-muted d-block">Completed: 3</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <strong>member1</strong>
+                                        <span class="badge bg-secondary">Member</span>
+                                    </div>
+                                    <small class="text-muted d-block">Assigned: 4</small>
+                                    <small class="text-muted d-block">Completed: 2</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <strong>member2</strong>
+                                        <span class="badge bg-secondary">Member</span>
+                                    </div>
+                                    <small class="text-muted d-block">Assigned: 3</small>
+                                    <small class="text-muted d-block">Completed: 1</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <strong>member3</strong>
+                                        <span class="badge bg-secondary">Member</span>
+                                    </div>
+                                    <small class="text-muted d-block">Assigned: 2</small>
+                                    <small class="text-muted d-block">Completed: 2</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <strong>member4</strong>
+                                        <span class="badge bg-secondary">Member</span>
+                                    </div>
+                                    <small class="text-muted d-block">Assigned: 2</small>
+                                    <small class="text-muted d-block">Completed: 0</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- The task table keeps assignment, deadline, and status together. -->
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h4>Tasks</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Assigned To</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Research project requirements</td>
+                                        <td>member0</td>
+                                        <td>Apr 10, 2026</td>
+                                        <td>
+                                            <span class="badge bg-success">Completed</span>
+                                        </td>
+                                        <td>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Design database schema</td>
+                                        <td>member1</td>
+                                        <td>Apr 15, 2026</td>
+                                        <td>
+                                            <span class="badge bg-info">In Progress</span>
+                                        </td>
+                                        <td>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Create wireframes</td>
+                                        <td>member2</td>
+                                        <td>Apr 12, 2026</td>
+                                        <td>
+                                            <span class="badge bg-warning">Pending</span>
+                                        </td>
+                                        <td>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Setup Django backend</td>
+                                        <td>member0</td>
+                                        <td>Apr 20, 2026</td>
+                                        <td>
+                                            <span class="badge bg-info">In Progress</span>
+                                        </td>
+                                        <td>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Write documentation</td>
+                                        <td>member3</td>
+                                        <td>Apr 25, 2026</td>
+                                        <td>
+                                            <span class="badge bg-warning">Pending</span>
+                                        </td>
+                                        <td>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>User testing</td>
+                                        <td>member1</td>
+                                        <td>Apr 08, 2026</td>
+                                        <td>
+                                            <span class="badge bg-danger">Overdue</span>
+                                        </td>
+                                        <tr>
+                                    <a href="taskdetail.html" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity history captures the changes that matter to the workflow. -->
+                <div class="card mt-4">
+                    <div class="card-header bg-light">
+                        <h4 class="mb-0">Group Activity History</h4>
+                    </div>
+                    <div class="card-body">
+                        <div style="max-height: 360px; overflow-y: auto;">
+                            <div class="pb-2 mb-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong>member0</strong>
+                                    <small class="text-muted">2 hours ago</small>
+                                </div>
+                                <p class="mb-1">Created task "Setup Django backend"</p>
+                                <small class="text-muted">Create Task | Task: Setup Django backend</small>
+                            </div>
+                            
+                            <div class="pb-2 mb-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong>member1</strong>
+                                    <small class="text-muted">5 hours ago</small>
+                                </div>
+                                <p class="mb-1">Completed task "Research project requirements"</p>
+                                <small class="text-muted">Complete Task | Task: Research project requirements</small>
+                            </div>
+                            
+                            <div class="pb-2 mb-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong>member2</strong>
+                                    <small class="text-muted">1 day ago</small>
+                                </div>
+                                <p class="mb-1">Updated task status to "In Progress"</p>
+                                <small class="text-muted">Update Task | Task: Design database schema</small>
+                            </div>
+                            
+                            <div class="pb-2 mb-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong>member3</strong>
+                                    <small class="text-muted">2 days ago</small>
+                                </div>
+                                <p class="mb-1">Joined the group</p>
+                                <small class="text-muted">Join Group</small>
+                            </div>
+                            
+                            <div class="pb-2 mb-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong>member0</strong>
+                                    <small class="text-muted">3 days ago</small>
+                                </div>
+                                <p class="mb-1">Added member1 to the group</p>
+                                <small class="text-muted">Add Member</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contribution metrics make participation visible without extra clicks. -->
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h4>Contribution Tracker</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">
+                            Tracks task completion and in-group activity so each member's participation is visible.
+                        </p>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <h6 class="mb-1">Completed Tasks in Group</h6>
+                                    <strong>8</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <div class="border rounded p-3 h-100">
+                                    <h6 class="mb-1">Recorded Group Activities</h6>
+                                    <strong>24</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Member</th>
+                                        <th>Tasks Assigned</th>
+                                        <th>Tasks Completed</th>
+                                        <th>Completion Rate</th>
+                                        <th>Contribution Share</th>
+                                        <th>Activity Count</th>
+                                        <th>Activity Share</th>
+                                        <th>Manage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>member0</td>
+                                        <td>5</td>
+                                        <td>3</td>
+                                        <td>60.0%</td>
+                                        <td>37.5%</td>
+                                        <td>8</td>
+                                        <td>33.3%</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>member1</td>
+                                        <td>4</td>
+                                        <td>2</td>
+                                        <td>50.0%</td>
+                                        <td>25.0%</td>
+                                        <td>6</td>
+                                        <td>25.0%</td>
+                                        <td>
+                                            <form method="post" action="#" onsubmit="return confirm('Remove this member?')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                            </form>
+                                         </td>
+                                    </tr>
+                                    <tr>
+                                        <td>member2</td>
+                                        <td>3</td>
+                                        <td>1</td>
+                                        <td>33.3%</td>
+                                        <td>12.5%</td>
+                                        <td>5</td>
+                                        <td>20.8%</td>
+                                        <td>
+                                            <form method="post" action="#" onsubmit="return confirm('Remove this member?')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                            </form>
+                                         </td>
+                                    </tr>
+                                    <tr>
+                                        <td>member3</td>
+                                        <td>2</td>
+                                        <td>2</td>
+                                        <td>100.0%</td>
+                                        <td>25.0%</td>
+                                        <td>4</td>
+                                        <td>16.7%</td>
+                                        <td>
+                                            <form method="post" action="#" onsubmit="return confirm('Remove this member?')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                            </form>
+                                         </td>
+                                    </tr>
+                                    <tr>
+                                        <td>member4</td>
+                                        <td>2</td>
+                                        <td>0</td>
+                                        <td>0.0%</td>
+                                        <td>0.0%</td>
+                                        <td>1</td>
+                                        <td>4.2%</td>
+                                        <td>
+                                            <form method="post" action="#" onsubmit="return confirm('Remove this member?')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                            </form>
+                                         </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>
